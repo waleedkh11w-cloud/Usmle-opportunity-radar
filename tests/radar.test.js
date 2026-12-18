@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import worker,{parseFeed,pageText,publicURL} from '../worker/index.js';
+import {schema} from '../worker/schema.js';
+import {readFileSync} from 'node:fs';
+const sql=new DatabaseSync(':memory:');
+const DB={prepare(query){let args=[];return {bind(...a){args=a;return this},async run(){const v=sql.prepare(query).run(...args);return {meta:{changes:Number(v.changes)}}},async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}}}},async batch(list){for(const statement of list)await statement.run()}};
+const env={DB,RADAR_TOKEN:'test-token'};
+const request=(p,method='GET',body,token='test-token')=>worker.fetch(new Request('https://radar.example/api'+p,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),env);
+test('schema matches migrations and is idempotent',()=>{const files=['0001_init.sql','0002_monitoring.sql'];assert.deepEqual(schema,files.flatMap(f=>readFileSync('migrations/'+f,'utf8').split(';').map(s=>s.trim()).filter(Boolean)));for(let i=0;i<2;i++)for(const s of schema)sql.exec(s);assert.equal(sql.prepare('SELECT COUNT(*) n FROM sources').get().n,11)});
+test('private API fails closed and accepts valid owner token',async()=>{assert.equal((await request('/preferences','GET',null,'wrong')).status,401);assert.equal((await request('/preferences')).status,200);assert.equal((await request('/health')).status,200)});
+test('safe URLs and feed parsing',()=>{assert.equal(publicURL('javascript:alert(1)'),null);assert.equal(publicURL('https://127.0.0.1'),null);assert.equal(publicURL('https://example.com/a?utm_source=x#y'),'https://example.com/a');assert.equal(parseFeed('<rss><item><title>Grant</title><link>https://example.com/one</link></item></rss>','https://example.com/').length,1);assert.equal(parseFeed('<rss><item><title>Missing</title></item></rss>','https://example.com/').length,0);assert.equal(pageText('<main><script>bad</script><p>Apply now</p></main>'),'Apply now')});
+test('manual additions are persisted without duplicates',async()=>{const x={title:'Clinical elective',category:'USCE',url:'https://example.com/program'};assert.equal((await request('/opportunities','POST',x)).status,200);await request('/opportunities','POST',x);const r=await request('/opportunities');assert.equal((await r.json()).items.length,1)});
+test('scan stores baseline and avoids repeats, detects changes',async()=>{sql.exec("UPDATE sources SET enabled=0 WHERE name!='USMLE announcements'");const original=globalThis.fetch;let content='Medical students: '+ 'application details '.repeat(15);globalThis.fetch=async()=>new Response('<main>'+content+'</main>');try{const a=await (await request('/scan','POST')).json();assert.equal(a.added,1);assert.equal(a.errors.length,0);assert.equal((await (await request('/scan','POST')).json()).added,0);content+=' New deadline';assert.equal((await (await request('/scan','POST')).json()).added,1)}finally{globalThis.fetch=original}});

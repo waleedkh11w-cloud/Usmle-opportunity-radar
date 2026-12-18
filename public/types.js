@@ -1,0 +1,30 @@
+export const GROUPS={
+ 'Clinical experience':['Electives','Observerships','Externships','Sub-internships','Clinical internships','Clinical rotations','USCE'],
+ 'Research':['Research internships','Research fellowships','Research collaboration','Research'],
+ 'Career & networking':['Networking','Residency & Match','USMLE','Leadership','Volunteering'],
+ 'Events & funding':['Conferences','Abstracts & presentations','Scholarships','Medical education']
+};
+export const CATS=Object.values(GROUPS).flat();
+export function opportunityType(x){
+ const t=x.title||'', c=x.category;
+ if(!['USCE','Research','Networking','Leadership','Conferences','Medical education'].includes(c))return c;
+ if(c==='USCE'||c==='Research'||c==='Networking'){
+  if(/sub[ -]?internship|acting internship/i.test(t))return 'Sub-internships';
+  if(/externship/i.test(t))return 'Externships';
+  if(/observership|observer program|shadowing/i.test(t))return 'Observerships';
+  if(/research\s+(internship|intern\b)/i.test(t))return 'Research internships';
+  if(/research\s+fellow(ship)?/i.test(t))return 'Research fellowships';
+  if(/research\s+collaborat|co.author/i.test(t))return 'Research collaboration';
+  if(/elective/i.test(t)&&c!=='Research')return 'Electives';
+  if(/clinical internship/i.test(t))return 'Clinical internships';
+  if(/clinical rotation/i.test(t))return 'Clinical rotations';
+ }
+ if(c==='Conferences'&&/abstract|poster|presentation/i.test(t))return 'Abstracts & presentations';
+ return c;
+}
+export function leadKind(x){
+ if(/^(Source to review|Official page changed|Network to explore|Network page changed):/.test(x.title||''))return 'review';
+ if(/Public Bluesky post|Publicly indexed web search result/.test(x.description||'')||/Bluesky|public indexed|Google Alerts|Social/i.test(x.source_name||'')||/https:\/\/(?:[^/]+\.)?(linkedin\.com|instagram\.com|facebook\.com|reddit\.com|bsky\.app|youtube\.com|youtu\.be|x\.com|twitter\.com)\//i.test(x.url||''))return 'community';
+ if(/^Program to explore:/.test(x.title||''))return 'program';
+ return 'lead';
+}

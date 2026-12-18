@@ -9,7 +9,7 @@ const sql=new DatabaseSync(':memory:');
 const DB={prepare(query){let args=[];return {bind(...a){args=a;return this},async run(){const v=sql.prepare(query).run(...args);return {meta:{changes:Number(v.changes)}}},async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}}}},async batch(list){for(const statement of list)await statement.run()}};
 const env={DB,RADAR_TOKEN:'test-token'};
 const request=(p,method='GET',body,token='test-token')=>worker.fetch(new Request('https://radar.example/api'+p,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),env);
-test('schema matches migrations and is idempotent',()=>{const files=['0001_init.sql','0002_monitoring.sql','0003_targeted_sources.sql','0004_networking.sql'];assert.deepEqual(schema,files.flatMap(f=>readFileSync('migrations/'+f,'utf8').split(';').map(s=>s.trim()).filter(Boolean)));for(let i=0;i<2;i++)for(const s of schema)sql.exec(s);assert.equal(sql.prepare('SELECT COUNT(*) n FROM sources').get().n,47)});
+test('schema matches migrations and is idempotent',()=>{const files=['0001_init.sql','0002_monitoring.sql','0003_targeted_sources.sql','0004_networking.sql','0005_broader_opportunities.sql'];assert.deepEqual(schema,files.flatMap(f=>readFileSync('migrations/'+f,'utf8').split(';').map(s=>s.trim()).filter(Boolean)));for(let i=0;i<2;i++)for(const s of schema)sql.exec(s);assert.equal(sql.prepare('SELECT COUNT(*) n FROM sources').get().n,71)});
 test('private API fails closed and accepts valid owner token',async()=>{assert.equal((await request('/preferences','GET',null,'wrong')).status,401);assert.equal((await request('/preferences')).status,200);assert.equal((await request('/health')).status,200)});
 test('safe URLs and feed parsing',()=>{assert.equal(publicURL('javascript:alert(1)'),null);assert.equal(publicURL('https://127.0.0.1'),null);assert.equal(publicURL('https://example.com/a?utm_source=x#y'),'https://example.com/a');assert.equal(parseFeed('<rss><item><title>Grant</title><link>https://example.com/one</link></item></rss>','https://example.com/').length,1);assert.equal(parseFeed('<rss><item><title>Missing</title></item></rss>','https://example.com/').length,0);assert.equal(pageText('<main><script>bad</script><p>Apply now</p></main>'),'Apply now')});
 test('manual additions are persisted without duplicates',async()=>{const x={title:'Clinical elective',category:'USCE',url:'https://example.com/program'};assert.equal((await request('/opportunities','POST',x)).status,200);await request('/opportunities','POST',x);const r=await request('/opportunities');assert.equal((await r.json()).items.filter(x=>x.url==='https://example.com/program').length,1)});
@@ -39,4 +39,16 @@ test('optional indexed searches make no requests without a key; source controls 
  sql.exec("UPDATE sources SET enabled=CASE WHEN id="+row.id+" THEN 1 ELSE 0 END");
  const original=globalThis.fetch;globalThis.fetch=async()=>{throw Error('Unexpected network call')};
  try{const result=await (await request('/scan','POST')).json();assert.equal(result.checked,0);assert.equal((await request('/sources/toggle','PUT',{id:row.id,enabled:false})).status,200);assert.equal(sql.prepare('SELECT enabled FROM sources WHERE id=?').get(row.id).enabled,0)}finally{globalThis.fetch=original}
+});
+test('opportunity types and lead kinds are grouped reliably',async()=>{
+ const {opportunityType,leadKind}=await import('../public/types.js');
+ assert.equal(opportunityType({category:'USCE',title:'International sub-internship'}),'Sub-internships');
+ assert.equal(opportunityType({category:'Research',title:'Research internship'}),'Research internships');
+ assert.equal(leadKind({title:'Source to review: example'}),'review');
+ assert.equal(leadKind({title:'Program to explore: example'}),'program');
+});
+test('search budget caps requests per UTC day',async()=>{
+ const {reserveSearch}=await import('../worker/index.js');
+ for(let i=0;i<25;i++)assert.equal(await reserveSearch(env,new Date('2030-01-01T00:00:00Z')),true);
+ assert.equal(await reserveSearch(env,new Date('2030-01-01T00:00:00Z')),false);
 });

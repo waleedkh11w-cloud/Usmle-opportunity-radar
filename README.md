@@ -51,3 +51,9 @@ Unrestricted direct social monitoring is not available. See the v3 public Bluesk
 - Seeded event leads are dated or flagged for verification, and are not confirmed eligibility or registrations. The dashboard keeps older records as an archive.
 
 The current non-secret development sender is pinned in wrangler.toml and keep_vars is enabled so GitHub deployments retain dashboard configuration. If migrating to a verified sender, update ALERT_FROM in wrangler.toml too. The API key remains an encrypted Worker secret.
+
+## v4 – compact opportunity discovery
+
+Discover and My shortlist are the only primary workflow tabs. Settings groups provider coverage, monitoring, email and security. Filter by opportunity family or detailed type, and choose community leads or source changes separately. Known expired deadlines and routine source snapshots are excluded from the default feed. Saved/applied items are returned ahead of unsaved items, even when old.
+
+The fifth migration adds verified official program directories and public-index queries for clinical experience, research, conferences, funding, residency and leadership. Program directories are not promises of open applications or IMG eligibility. The optional Brave integration requires a permitted API plan and `BRAVE_SEARCH_API_KEY`; an atomic D1 request counter caps attempts at 25/day and 775/month UTC. This is a request-count ceiling, not a provider billing guarantee. It does not access private groups, personal feeds or accounts. Platform APIs, indexing and provider eligibility can change. Google Alerts RSS feeds can be added independently when available.

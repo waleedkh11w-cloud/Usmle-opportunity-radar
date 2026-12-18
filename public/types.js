@@ -28,3 +28,10 @@ export function leadKind(x){
  if(/^Program to explore:/.test(x.title||''))return 'program';
  return 'lead';
 }
+export function applicationStatus(x,now=Date.now()){
+ const today=new Date(now).toISOString().slice(0,10);
+ if(x.application_state==='closed'||(x.application_deadline&&x.application_deadline<today)||(!x.application_deadline&&x.deadline&&x.deadline.slice(0,10)<today))return 'closed';
+ if(x.application_state==='open'&&x.application_verified_at&&Date.parse(x.application_verified_at)>=now-48*3600000&&Date.parse(x.application_verified_at)<=now+3600000)return 'open';
+ if(/(?:applications?|submissions?|registration)\s+(?:are |is |has |have )?(?:now |currently )?(?:closed|ended|no longer accepted)\b/i.test((x.title||'')+' '+(x.description||'')))return 'closed';
+ return 'lead';
+}

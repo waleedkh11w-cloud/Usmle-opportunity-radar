@@ -27,3 +27,15 @@ Node.js 22.13+ (built-in SQLite), no dependencies: `npm test`. This uses SQLite 
 ## Official starter sources
 
 USMLE, ECFMG, Johns Hopkins, Weill Cornell, UIC, AAMC VSLO, IFMSA meetings and student exchanges, ACP abstract competitions, NIH funding notices (eligibility varies; not specifically student scholarships), and AMA medical student leadership. These are starter sources rather than exhaustive coverage. All pages require verification of current availability, membership restrictions and IMG eligibility.
+
+## Expanded monitoring and email verification
+The additional idempotent migration seeds 21 official starter sources (including the previously added HEC and IFMSA leadership pages), without deleting custom sources. USMLE, ECFMG and NRMP announcement listings now extract individual article titles and direct URLs instead of recording an entire news index as one lead. For ordinary webpages, changed content is a medium-priority review lead, not evidence that applications opened. The hourly scan rotates up to 12 least-recently-checked sources per run, so larger registries take multiple runs to cover. This implementation does not guarantee publisher access or real-time updates.
+
+### Email activation
+1. Create a free Resend account with your intended personal recipient email, verify it and create an API key restricted to sending.
+2. In the Cloudflare Worker production runtime secrets, add `RESEND_API_KEY` and `ALERT_FROM`. The sender must be permitted by Resend. Its development sender may be restricted to the account email; use it only as permitted for testing. For durable production sending, use a verified sending domain.
+3. Unlock the live Radar, enter the recipient in Alert preferences, and save both alert choices.
+4. Select **Send test email**. Successful acceptance is not proof of delivery; verify in the inbox. The UI shows the last provider response status without revealing keys or recipient publicly. Test requests are limited to one per minute and the saved recipient.
+5. Keep all credentials out of GitHub, including screenshots or logs.
+
+Direct social monitoring is not enabled; manually add links from public Instagram and LinkedIn announcements only when permitted, and verify eligibility at the original organization.

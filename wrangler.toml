@@ -2,6 +2,7 @@ name = "usmle-opportunity-radar"
 main = "worker/index.js"
 compatibility_date = "2026-12-18"
 workers_dev = true
+keep_vars = true
 
 [assets]
 directory = "./public"
@@ -17,3 +18,7 @@ migrations_dir = "migrations"
 [triggers]
 crons = ["0,15,30,45 * * * *"]
 
+
+# Non-secret sender identifier. Retain dashboard-managed runtime variables on deployments.
+[vars]
+ALERT_FROM = "onboarding@resend.dev"

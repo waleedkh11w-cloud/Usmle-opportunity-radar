@@ -49,3 +49,5 @@ Unrestricted direct social monitoring is not available. See the v3 public Bluesk
 - Saved and applied status is now stored in D1; the old browser-local selection is imported once when you unlock. Light and dark themes follow your system by default and remember your selection on that browser.
 - IMPORTANT: A free cloud system requires you to retain Cloudflare, GitHub and Resend access and stay inside provider limits. The existing Resend development sender is restricted to approved recipients; check delivery periodically and use a verified domain for production if available. Keep a private backup of the token and export your D1 database periodically. All scripts and migrations are in this repo.
 - Seeded event leads are dated or flagged for verification, and are not confirmed eligibility or registrations. The dashboard keeps older records as an archive.
+
+The current non-secret development sender is pinned in wrangler.toml and keep_vars is enabled so GitHub deployments retain dashboard configuration. If migrating to a verified sender, update ALERT_FROM in wrangler.toml too. The API key remains an encrypted Worker secret.

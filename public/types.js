@@ -1,10 +1,13 @@
+export const LOCAL_GROUPS={'Research & publishing':['Local research conferences','Journal submissions','Online abstract submissions'],'Student & community':['Local MUN & debates','Local competitions & olympiads','Local networking & volunteering','Local workshops & training','Local arts & cultural events','Local activities']};
+export const LOCAL_CATS=Object.values(LOCAL_GROUPS).flat();
+export const isLocalOpportunity=x=>LOCAL_CATS.includes(x.category)||/^Local · /.test(x.source_name||'');
 export const GROUPS={
  'Clinical experience':['Electives','Observerships','Externships','Sub-internships','Clinical internships','Clinical rotations','USCE'],
  'Research':['Research internships','Research fellowships','Research collaboration','Research'],
  'Career & networking':['Networking','Residency & Match','USMLE','Leadership','Volunteering'],
  'Events & funding':['Conferences','Abstracts & presentations','Scholarships','Medical education']
 };
-export const CATS=Object.values(GROUPS).flat();
+export const CATS=[...Object.values(GROUPS).flat(),...LOCAL_CATS];
 export function opportunityType(x){
  const t=x.title||'', c=x.category;
  if(!['USCE','Research','Networking','Leadership','Conferences','Medical education'].includes(c))return c;
@@ -30,7 +33,7 @@ export function leadKind(x){
 }
 export function applicationStatus(x,now=Date.now()){
  const today=new Date(now).toISOString().slice(0,10);
- if(x.application_state==='closed'||(x.application_deadline&&x.application_deadline<today)||(!x.application_deadline&&x.deadline&&x.deadline.slice(0,10)<today))return 'closed';
+ if((x.local_event_end&&x.local_event_end<today)||x.application_state==='closed'||(x.application_deadline&&x.application_deadline<today)||(!x.application_deadline&&x.deadline&&x.deadline.slice(0,10)<today))return 'closed';
  if(x.application_state==='open'&&x.application_verified_at&&Date.parse(x.application_verified_at)>=now-48*3600000&&Date.parse(x.application_verified_at)<=now+3600000)return 'open';
  if(/(?:applications?|submissions?|registration)\s+(?:are |is |has |have )?(?:now |currently )?(?:closed|ended|no longer accepted)\b/i.test((x.title||'')+' '+(x.description||'')))return 'closed';
  return 'lead';

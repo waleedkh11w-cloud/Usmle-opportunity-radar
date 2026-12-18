@@ -10,7 +10,7 @@ run_worker_first = ["/api/*"]
 
 [[d1_databases]]
 binding = "DB"
-database_name = "usmle-opportunity-radar"
+database_name = "usmledatabase"
 database_id = "b396e26c-9284-4833-bce8-a035ac6a9ed4"
 migrations_dir = "migrations"
 

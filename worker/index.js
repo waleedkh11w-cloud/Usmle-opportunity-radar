@@ -3,7 +3,8 @@ import {inspectApplication,officialURL} from './availability.js';
 import {schema} from './schema.js';
 import {parseListing} from './listings.js';
 import {parseBluesky,parseNetwork,parseIndexedSearch} from './social.js';
-import {CATS} from '../public/types.js';
+import {CATS,mdConnectCandidate} from '../public/types.js';
+export {mdConnectCandidate} from '../public/types.js';
 const out=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const clean=(v,n=2000)=>String(v??'').trim().slice(0,n);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,14 +22,6 @@ async function auth(req,env){const token=env.RADAR_TOKEN||env.SCAN_SECRET;if(!to
 async function readSource(url){for(let i=0;i<3;i++){const safe=publicURL(url);if(!safe)throw Error('Invalid public HTTPS URL');const r=await fetch(safe,{redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'USMLEOpportunityRadar/2.0 (public announcement monitor)','Accept':'application/rss+xml,application/atom+xml,text/html,application/xml,application/json'}});if(r.status>=300&&r.status<400){url=publicURL(r.headers.get('Location'),safe);continue}if(!r.ok)throw Error('HTTP '+r.status);const reader=r.body.getReader(),decoder=new TextDecoder();let n=0,text='';try{while(true){const {value,done}=await reader.read();if(done)break;n+=value.length;if(n>2000000)throw Error('Response exceeds 2 MB');text+=decoder.decode(value,{stream:true})}return {text:text+decoder.decode(),url:safe}}finally{reader.cancel().catch(()=>{})}}throw Error('Too many redirects')}
 async function put(env,s,e,fp,p){if(inspectApplication(e.title+' '+(e.description||'')).status==='closed')return 0;const ins=await env.DB.prepare('INSERT OR IGNORE INTO opportunities(title,category,priority,organisation,source_name,url,description,published_at,fingerprint) VALUES(?,?,?,?,?,?,?,?,?)').bind(clean(e.title,300),s.category,p,s.name,s.name,e.url,clean(e.description,1200),dateValue(e.date),fp).run();return ins.meta?.changes||0}
 async function email(env,to,subject,rows,key,md=false){if(!env.RESEND_API_KEY||!env.ALERT_FROM||!to)return false;const html='<h2>'+esc(subject)+'</h2><ul>'+rows.map(x=>'<li><b>'+esc(x.title)+'</b> — '+esc(x.category)+' '+(publicURL(x.url)?'<a href="'+esc(x.url)+'">Original source</a>':'')+(md?' — '+esc(x.md_status||'Unverified lead')+'<br>'+esc(x.description||'').slice(0,350):'')+'</li>').join('')+'</ul><p>'+(md?'Potential opportunities to meet or collaborate with US physicians. Unverified leads are not confirmed openings. Check the original source, event access and eligibility.':'Organizer pages indicate an open call; eligibility, availability, and final submission still require confirmation.')+'</p>';try{const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':await fingerprint(key)},body:JSON.stringify({from:env.ALERT_FROM,to:[to],subject,html})});await env.DB.prepare("INSERT OR REPLACE INTO radar_state(key,value) VALUES('email_last_result',?)").bind(JSON.stringify({ok:r.ok,status:r.status,at:new Date().toISOString()})).run();return r.ok}catch{await env.DB.prepare("INSERT OR REPLACE INTO radar_state(key,value) VALUES('email_last_result',?)").bind(JSON.stringify({ok:false,status:0,at:new Date().toISOString()})).run();return false}}
-export function mdConnectCandidate(x){
- const t=[x.title,x.description,x.source_name,x.organisation].join(' ');
- const local=/^Local · |^Local |^Journal submissions$|^Online abstract submissions$/.test(x.category||'')||/^Local · /.test(x.source_name||'');
- const explicit=/\b(?:APPNA|RMCAANA|USMLE|USCE|ECFMG|US-based|U\.S\.-based|American physicians?|American doctors?|US physicians?|U\.S\. physicians?|US doctors?|USA doctors?|United States|American medical|US residency|IMG mentor|American College|American Society|American Association|American Academy)\b/i.test(t);
- if(local&&!explicit)return false;
- if(/\b(?:Networking|USCE|Electives|Observerships|Externships|Sub-internships|Clinical internships|Clinical rotations|Research internships|Research fellowships|Research collaboration|Conferences|Abstracts & presentations)\b/i.test(x.category||''))return true;
- return explicit&&/network|mentor|meet|research|conference|congress|webinar|elective|observership|externship|clinical|fellowship|internship|collaborat|workshop|event|residency/i.test(t);
-}
 async function mdConnectAlerts(env,pref){
  const setting=await env.DB.prepare("SELECT value FROM radar_state WHERE key='md_connect_enabled'").first();
  if(setting?.value==='0')return;

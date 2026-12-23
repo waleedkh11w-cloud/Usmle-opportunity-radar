@@ -88,6 +88,38 @@ test('MD Connect classifies relevant unverified leads and has its own preference
 
 test('MD Connect dashboard shares classifier with emails and hides closed calls',async()=>{const {mdConnectVisible,mdConnectCandidate}=await import('../public/types.js');const workerModule=await import('../worker/index.js');assert.equal(mdConnectCandidate,workerModule.mdConnectCandidate);const now=Date.parse('2026-12-23T12:00:00Z');assert.equal(mdConnectVisible({title:'APPNA mentorship session',category:'Networking'},now),true);assert.equal(mdConnectVisible({title:'US observer program',category:'Observerships',application_state:'closed'},now),false);assert.equal(mdConnectVisible({title:'Local debate',category:'Local MUN & debates'},now),false);assert.equal(mdConnectVisible({title:'APPNA workshop',category:'Local workshops & training',local_event_end:'2026-12-24'},now),true);assert.equal(mdConnectVisible({title:'ASCO abstract call',category:'Conferences',application_deadline:'2026-12-22'},now),false);const html=readFileSync('public/index.html','utf8'),js=readFileSync('public/radar.js','utf8');assert.match(html,/data-view="mdconnect"/);assert.match(js,/view==='mdconnect'\?mdConnectUnique\(items\)/);});
 
-test('MD Connect collapses repeated source snapshots',async()=>{const {mdConnectUnique}=await import('../public/types.js');const source={title:'Official page changed: APPNA',category:'Networking',url:'https://appna.org/events/'};const rows=mdConnectUnique([{...source,id:1,discovered_at:'2026-12-22'},{...source,id:2,discovered_at:'2026-12-23'},{id:3,title:'Conference',category:'Conferences',url:'https://example.com/congress'}],Date.parse('2026-12-23T12:00:00Z'));assert.deepEqual(rows.map(x=>x.id),[2,3])});
+test('MD Connect collapses repeated source snapshots',async()=>{const {mdConnectUnique}=await import('../public/types.js');const source={title:'Official page changed: APPNA',category:'Networking',url:'https://appna.org/events/'};const rows=mdConnectUnique([{...source,id:1,discovered_at:'2026-12-22'},{...source,id:2,discovered_at:'2026-12-23'},{id:3,title:'Medical conference',category:'Conferences',url:'https://example.com/congress'}],Date.parse('2026-12-23T12:00:00Z'));assert.deepEqual(rows.map(x=>x.id),[2,3])});
 
 test('elective api serves seeded programs and preferences',async()=>{const r=await request('/electives');assert.equal(r.status,200);const d=await r.json();assert.equal(d.programs.length,13);assert.equal(d.coverage.length,51)});
+
+test('medical-only relevance is evidence-based, not category-based',async()=>{const {medicalJourneyRelevant,mdConnectCandidate}=await import('../public/types.js');const accepted=[
+ {title:'USMLE Step 2 application updates',category:'USMLE'},
+ {title:'Medical student networking conference',category:'Networking'},
+ {title:'2027 MUN registration',url:'https://rmur.edu.pk/student-societies/mun'},
+ {title:'Call for abstracts',url:'https://www.asco.org/abstracts'},
+ {title:'Student research workshop',description:'For MBBS students and physicians'},
+ {title:'Psychiatry residency open house',category:'Residency & Match'},
+ {title:'Clinical AI for physicians',category:'Medical education'},
+ {title:'International medical student elective',category:'Electives'}
+ ];const rejected=[
+ {title:'Engineering Olympiad',url:'https://rmur.edu.pk/engineering'},
+ {title:'Clinical psychology conference',description:'Medical university hosts this event'},
+ {title:'COMSTECH workshop',description:'Health applications'},
+ {title:'Social sciences conference',category:'Conferences'},
+ {title:'Computing hackathon',category:'Networking'},
+ {title:'Islamabad MUN registration',source_name:'Local · medical student public indexed search'},
+ {title:'Conference registration',category:'Conferences',description:'Social sciences and medical student participation'},
+ {title:'Business leadership summit',category:'Leadership'},
+ {title:'Generic research internship',category:'Research',url:'https://nust.edu.pk/events'},
+ {title:'Image processing electives for international students',category:'Electives'}
+ ];for(const x of accepted)assert.equal(medicalJourneyRelevant(x),true,x.title);for(const x of rejected){assert.equal(medicalJourneyRelevant(x),false,x.title);assert.equal(mdConnectCandidate(x),false,x.title)}});
+test('existing irrelevant rows are hidden, future manual additions rejected',async()=>{
+ sql.prepare("INSERT INTO opportunities(title,category,priority,source_name,url,description,fingerprint) VALUES(?,?,?,?,?,?,?)").run('Computer science conference','Conferences','High','Local · broad search','https://example.com/computing','Open applications','irrelevant-test');
+ const d=await (await request('/opportunities')).json();assert.equal(d.items.some(x=>x.fingerprint==='irrelevant-test'),false);
+ assert.equal((await request('/opportunities','POST',{title:'Psychology workshop',category:'Medical education',url:'https://example.com/psychology'})).status,400);
+ assert.equal((await request('/opportunities','POST',{title:'Medical student research conference',category:'Conferences',url:'https://example.com/medical'})).status,200);
+});
+test('nonmedical search items are rejected before storage, while medical ones persist',async()=>{
+ sql.exec("UPDATE sources SET enabled=0");const url='https://api.search.brave.com/res/v1/web/search?q=test-medical-scope';sql.prepare("INSERT INTO sources(name,category,feed_url,enabled) VALUES(?,?,?,1)").run('Local · medical scope test','Conferences',url);sql.prepare("INSERT INTO source_watch(feed_url,kind) VALUES(?,?)").run(url,'websearch');sql.exec("DELETE FROM radar_state WHERE key LIKE 'search-budget:%'");
+ env.BRAVE_SEARCH_API_KEY='test';const original=globalThis.fetch;let requested='';globalThis.fetch=async(u)=>{requested=String(u);return new Response(JSON.stringify({web:{results:[{title:'Social sciences conference',url:'https://example.com/social-sciences',description:'Registration now open'},{title:'MBBS research conference',url:'https://example.com/mbbs-conference',description:'Medical students invited'}]}}))};try{const result=await (await request('/scan','POST')).json();assert.equal(result.added,1);assert.match(decodeURIComponent(requested),/medical\+students|medical students/);assert.equal(sql.prepare("SELECT count(*) n FROM opportunities WHERE url='https://example.com/social-sciences'").get().n,0);assert.equal(sql.prepare("SELECT count(*) n FROM opportunities WHERE url='https://example.com/mbbs-conference'").get().n,1)}finally{globalThis.fetch=original;delete env.BRAVE_SEARCH_API_KEY}
+});

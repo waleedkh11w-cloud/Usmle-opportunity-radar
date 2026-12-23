@@ -1,4 +1,4 @@
-import {CATS,GROUPS,LOCAL_GROUPS,isLocalOpportunity,opportunityType,leadKind,applicationStatus,mdConnectVisible} from './types.js';
+import {CATS,GROUPS,LOCAL_GROUPS,isLocalOpportunity,opportunityType,leadKind,applicationStatus,mdConnectUnique} from './types.js';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 let items=[],sources=[],view='feed',limit=24,authed=false,searchConfigured=false;
@@ -41,7 +41,7 @@ function setCategoryOptions(v){const groups=v==='local'?LOCAL_GROUPS:v==='saved'
 setCategoryOptions('feed');
 function stamp(v){if(!v)return '';const d=new Date(v.includes('T')?v:v.replace(' ','T')+'Z');return Number.isNaN(+d)?v:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
 function render(){const q=$('q').value.toLowerCase(),p=$('priority').value;
- const scoped=items.filter(x=>view==='mdconnect'?mdConnectVisible(x):view==='saved'||(view==='local'?isLocalOpportunity(x):!isLocalOpportunity(x)));
+ const scoped=view==='mdconnect'?mdConnectUnique(items):items.filter(x=>view==='saved'||(view==='local'?isLocalOpportunity(x):!isLocalOpportunity(x)));
  const fresh=scoped.filter(x=>applicationStatus(x)==='open'&&leadKind(x)!=='review');
  const openIds=new Set(fresh.map(x=>x.url||x.id));
  const leads=scoped.filter(x=>applicationStatus(x)==='lead'&&(view==='mdconnect'||leadKind(x)!=='review'));

@@ -49,3 +49,8 @@ export function mdConnectCandidate(x){
 }
 // Used by the dashboard; preserve valid networking leads and exclude closed calls.
 export const mdConnectVisible=(x,now=Date.now())=>mdConnectCandidate(x)&&applicationStatus(x,now)!=='closed';
+
+// Keep one current card per original link, preferring confirmed application evidence.
+export function mdConnectUnique(items,now=Date.now()){
+ const map=new Map();for(const x of items){if(!mdConnectVisible(x,now))continue;let key=x.url||String(x.id);try{const u=new URL(key);u.hash='';key=u.href.replace(/\/$/,'')}catch{}const prior=map.get(key);const rank=y=>applicationStatus(y,now)==='open'?2:leadKind(y)==='review'?0:1;if(!prior||rank(x)>rank(prior)||(rank(x)===rank(prior)&&String(x.discovered_at||'').localeCompare(String(prior.discovered_at||''))>0))map.set(key,x)}return [...map.values()]
+}

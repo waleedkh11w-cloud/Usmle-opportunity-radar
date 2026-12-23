@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {STATES,electiveStatus,compareElectives} from '../public/electives.js';
+import {electiveSchema} from '../worker/electives.js';
+import {schema} from '../worker/schema.js';
+test('elective program directory installs repeatedly and covers all jurisdictions',()=>{const db=new DatabaseSync(':memory:');for(const s of [...schema,...electiveSchema,...electiveSchema])db.exec(s);assert.equal(STATES.length,51);assert.equal(db.prepare("SELECT count(*) n FROM sources WHERE name LIKE 'Elective search · %'").get().n,51);assert.equal(db.prepare('SELECT count(*) n FROM elective_programs').get().n,13);assert.equal(db.prepare("SELECT fee_total FROM elective_programs WHERE id='ccf'").get().fee_total,400)});
+test('electives sorted by confirmed status then IM relevance then known fees',()=>{const today='2026-12-23',base={route:'direct',status:'open',checked_at:today,im_fit:3};const a={...base,name:'A',fee_total:400},b={...base,name:'B',fee_total:3000},c={...base,name:'C',im_fit:2,fee_total:50},d={...base,name:'D',status:'upcoming',opens_on:'2027-01-25',fee_total:0},e={...base,name:'E',fee_total:null};assert.deepEqual([d,c,e,b,a].sort((x,y)=>compareElectives(x,y,today)).map(x=>x.name),['A','B','E','C','D']);assert.equal(electiveStatus(d,'2027-01-25'),'unknown');assert.equal(electiveStatus({...a,deadline:'2026-12-22'},today),'unknown');assert.equal(electiveStatus({...a,checked_at:'2026-12-01'},today),'unknown')});

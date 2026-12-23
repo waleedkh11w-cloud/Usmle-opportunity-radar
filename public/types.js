@@ -38,3 +38,14 @@ export function applicationStatus(x,now=Date.now()){
  if(/(?:applications?|submissions?|registration)\s+(?:are |is |has |have )?(?:now |currently )?(?:closed|ended|no longer accepted)\b/i.test((x.title||'')+' '+(x.description||'')))return 'closed';
  return 'lead';
 }
+
+export function mdConnectCandidate(x){
+ const t=[x.title,x.description,x.source_name,x.organisation].join(' ');
+ const local=isLocalOpportunity(x);
+ const explicit=/\b(?:APPNA|RMCAANA|USMLE|USCE|ECFMG|US-based|U\.S\.-based|American physicians?|American doctors?|US physicians?|U\.S\. physicians?|US doctors?|USA doctors?|United States|American medical|US residency|IMG mentor|American College|American Society|American Association|American Academy)\b/i.test(t);
+ if(local&&!explicit)return false;
+ if(/\b(?:Networking|USCE|Electives|Observerships|Externships|Sub-internships|Clinical internships|Clinical rotations|Research internships|Research fellowships|Research collaboration|Conferences|Abstracts & presentations)\b/i.test(x.category||''))return true;
+ return explicit&&/network|mentor|meet|research|conference|congress|webinar|elective|observership|externship|clinical|fellowship|internship|collaborat|workshop|event|residency/i.test(t);
+}
+// Used by the dashboard; preserve valid networking leads and exclude closed calls.
+export const mdConnectVisible=(x,now=Date.now())=>mdConnectCandidate(x)&&applicationStatus(x,now)!=='closed';

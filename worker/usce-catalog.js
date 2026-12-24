@@ -666,3 +666,156 @@ export const clinicalDetails={
     ]
   }
 };
+
+// Non-VSLO shortlist reviewed 2026-12-25; direct route describes public application access, not guaranteed eligibility or seats.
+clinicalSeeds.push(...[
+  [
+    "utsw-pediatrics",
+    "UT Southwestern — International Pediatrics Electives",
+    "Texas",
+    "Dallas",
+    "Academic teaching hospital",
+    "direct",
+    1,
+    150,
+    null,
+    null,
+    "unknown",
+    null,
+    null,
+    "2026–27 block schedule published through July 2, 2027; next academic year and current international seats unconfirmed. Start at least four months ahead; departmental FAQ requests submission 90 days before start; credentialing ≥6 weeks before start.",
+    "Direct international/non-LCME portal; no pre-existing school partnership listed. Step 1 pass, completed core clerkships including pediatrics grade on transcript and surgery, three clinical LORs, CV, intent letter, good standing and survey. International students are limited to eligible courses (e.g., pediatric ID/rheumatology; inpatient 1900-level courses domestic only). $150 nonrefundable one-time application; department FAQ quotes $25 per course, verify current charges and clearance fees.",
+    "https://www.utsouthwestern.edu/departments/pediatrics/education-training/medical-students/rotations-visiting-students.html"
+  ],
+  [
+    "utsw-pathology",
+    "UT Southwestern — International Pathology Electives",
+    "Texas",
+    "Dallas",
+    "Academic teaching hospital",
+    "direct",
+    1,
+    150,
+    null,
+    null,
+    "unknown",
+    null,
+    null,
+    "2026–27 rotation calendar through July 2, 2027. Hematopathology, transfusion medicine and pediatric pathology blocks 7–12; neuropathology blocks 1–12. No current international seat list or 2027–28 opening date confirmed. Start process ≥4 months ahead; 30–60 days for review; credentialing ≥6 weeks before start.",
+    "Direct international/non-LCME application portal; no pre-existing school partnership listed. Step 1 pass, completed core clerkships (including surgery), transcript, CV, clinical preceptor recommendation(s), intent letter and home-school good standing required. $150 nonrefundable application fee; rotation/clearance costs unconfirmed. No Internal Medicine elective through the international pathway.",
+    "https://www.utsouthwestern.edu/departments/pathology/education-training/pathology-rotations/"
+  ]
+]);
+Object.assign(clinicalDetails, {
+  "utsw-pediatrics": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "contact": "Visiting student coordinator via department; stuinfo@utsouthwestern.edu",
+    "duration": "4 weeks",
+    "fit": "Low direct IM relevance: Pediatrics and Pathology only. Pediatrics clerkship grade required; ask whether you can apply before fifth year. The central page permits up to two rotations, while departmental guidance says one institution-wide; confirm limit before paying. No partnership requirement listed; verify RMU eligibility. $150 application and possible $25 course fee per departmental FAQ; extra charges not confirmed.",
+    "links": [
+      [
+        "International eligibility and fees",
+        "https://medschool.utsouthwestern.edu/admissions/visiting/international.html"
+      ],
+      [
+        "Pediatrics FAQ",
+        "https://www.utsouthwestern.edu/departments/pediatrics/education-training/frequently-asked-questions.pdf"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "utsw-pathology": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "contact": "Visiting student coordinator via department; stuinfo@utsouthwestern.edu",
+    "duration": "4 weeks",
+    "fit": "Pathology is not a direct IM rotation; hematopathology and transfusion medicine may support your hematology interests. No partnership requirement listed; confirm RMU final-year timing, capacity and fees. Central and departmental guidance disagree on one versus two completed rotations; confirm with Registrar.",
+    "links": [
+      [
+        "International eligibility and fees",
+        "https://medschool.utsouthwestern.edu/admissions/visiting/international.html"
+      ],
+      [
+        "Pediatrics / other eligible department",
+        "https://www.utsouthwestern.edu/departments/pediatrics/education-training/medical-students/rotations-visiting-students.html"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "pitt": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "duration": "4 weeks",
+    "contact": "International Visiting Student Program office via official page",
+    "fit": "Direct paper/email route for non-VSLO universities; no existing partnership required by published pathway. $4,500 tuition due only after acceptance, insurance and other expenses extra. Must have completed core clinical training and be in final year; check prospective final-year certification if applying before June/July. Checklist March 22; applications April 1, 2027.",
+    "details_verified_on": "2026-12-25"
+  },
+  "emory": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "duration": "4 weeks per published block",
+    "contact": "Visiting Student Program office via official page",
+    "fit": "Non-affiliated applicants explicitly accepted May 16–June 15, 2027 only. Final-year dean letter and five completed core clerkships required at application, Step 1 and TOEFL iBT. June/July RMU results may be too late. Published charges $5,025; travel, housing, screening and insurance extra. Published rotation table extends to March 2028 although narrative says October–February; confirm March availability.",
+    "windows": [
+      [
+        "2027-05-16",
+        "2027-06-15",
+        "Non-affiliated international applicants"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "uic": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "duration": "4 weeks",
+    "contact": "visitcom@uic.edu",
+    "fit": "All eligible international students may apply directly, including non-affiliates; affiliates receive priority. $3,500 elective fee confirmed for 2026–27 and 2027–28; additional charges not verified. Must already be in final year to apply; six core clerkships before elective, with pending dates accepted in dean letter. Do not contact faculty; use International Education office.",
+    "details_verified_on": "2026-12-25"
+  },
+  "uab": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "duration": "4 weeks, non-credit",
+    "fit": "Direct prescreening portal, no existing partnership requirement listed. Current prescreen covers May 4, 2026–June 30, 2027; next cycle not confirmed. Final year OR completed one year of core clerkships, and home-school approval. $350 application + $5,200 tuition (housing, airport transport and malpractice coverage included; health insurance and other costs may be extra). Confirm actual IM slot before paying.",
+    "links": [
+      [
+        "International application prescreen",
+        "https://apps.medicine.uab.edu/secondaryapplication/SpecialPrescreen.asp?Program_Type_CD=VI"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "fiu": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "duration": "4 weeks",
+    "contact": "intmed@fiu.edu / int.med@fiu.edu; 305-348-7620",
+    "fit": "Direct route for clinical-year students, no institutional partnership listed. Apply ≥2 months before start (≥4 months recommended). $300 application + $3,000 tuition; housing and insurance extra. Hands-on only with malpractice coverage; without it observation only. Letters at preceptor discretion, not FIU letterhead. Confirm IM seat and start date before nonrefundable application.",
+    "links": [
+      [
+        "Program and fees",
+        "https://medicine.fiu.edu/academics/international-medical-student-program/"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  }
+});
+clinicalDetails.ccf.details_verified_on='2026-12-25';
+clinicalDetails.ccf.fit += ' Independent international applicants may apply; affiliate students receive scheduling priority.';
+clinicalDetails.sinai.details_verified_on='2026-12-25';

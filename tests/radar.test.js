@@ -90,7 +90,7 @@ test('MD Connect dashboard shares classifier with emails and hides closed calls'
 
 test('MD Connect collapses repeated source snapshots',async()=>{const {mdConnectUnique}=await import('../public/types.js');const source={title:'Official page changed: APPNA',category:'Networking',url:'https://appna.org/events/'};const rows=mdConnectUnique([{...source,id:1,discovered_at:'2026-12-22'},{...source,id:2,discovered_at:'2026-12-23'},{id:3,title:'Medical conference',category:'Conferences',url:'https://example.com/congress'}],Date.parse('2026-12-23T12:00:00Z'));assert.deepEqual(rows.map(x=>x.id),[2,3])});
 
-test('elective api serves seeded programs and preferences',async()=>{const r=await request('/electives');assert.equal(r.status,200);const d=await r.json();assert.equal(d.programs.length,16);assert.equal(d.coverage.length,51)});
+test('elective api serves seeded programs and preferences',async()=>{const r=await request('/electives');assert.equal(r.status,200);const d=await r.json();assert.equal(d.programs.length,33);assert.equal(d.coverage.length,51);assert.deepEqual(d.programs.find(x=>x.id==='ucla-observer').types,['Observership']);assert.equal(d.programs.find(x=>x.id==='ucla-observer').audience,'graduate')});
 
 test('medical-only relevance is evidence-based, not category-based',async()=>{const {medicalJourneyRelevant,mdConnectCandidate}=await import('../public/types.js');const accepted=[
  {title:'USMLE Step 2 application updates',category:'USMLE'},

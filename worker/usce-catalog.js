@@ -1210,3 +1210,81 @@ Object.assign(clinicalDetails,{
   }
 });
 for (const [id,urls] of Object.entries({"ccf":["https://www.instagram.com/p/DhV5uJDk_nu/","https://www.instagram.com/p/DhQiiHUk1Nd/","https://www.instagram.com/reel/Db85jcaPR1Y/"],"emory":["https://www.instagram.com/p/DhV5uJDk_nu/","https://www.instagram.com/reel/Db85jcaPR1Y/"],"pitt":["https://www.instagram.com/p/DhV5uJDk_nu/"],"marshall":["https://www.instagram.com/p/DhV5uJDk_nu/"],"hopkins-elective":["https://www.instagram.com/p/DhV5uJDk_nu/","https://www.instagram.com/p/DhTHHNTjvUf/"],"utsw-pediatrics":["https://www.instagram.com/p/DhV5uJDk_nu/"],"fiu":["https://www.instagram.com/p/DhQiiHUk1Nd/"],"uic":["https://www.instagram.com/p/DhQiiHUk1Nd/"],"uab":["https://www.instagram.com/p/DhQiiHUk1Nd/"],"colorado":["https://www.instagram.com/reel/Db85jcaPR1Y/"],"ucla-observer":["https://www.instagram.com/p/Dg8LJJujg8i/"]})) { if (clinicalDetails[id]) clinicalDetails[id].links=[...(clinicalDetails[id].links||[]),...urls.map(url=>['Instagram discovery (unofficial)',url])]; }
+
+clinicalSeeds.push(...[
+  [
+    "uf-gainesville-international",
+    "University of Florida Gainesville — International Visiting Student Electives",
+    "Florida",
+    "Gainesville",
+    "Academic teaching hospital",
+    "conditional",
+    1,
+    50,
+    4480,
+    4530,
+    "unknown",
+    null,
+    null,
+    "2026–27 opened March 3 2026; 2027–28 international cycle not published. Apply ≥45 days before rotation. Scheduling generally late May. Do not confuse with domestic VSLO February 3, 2027 opening.",
+    "Final-year students only; executed affiliation required (new agreements take 8–10 weeks or longer); six cores, Step 1 pass, BLS. Gainesville IM and many subspecialties do not accept non-LCME students. Current seats not verified.",
+    "https://osa.med.ufl.edu/students/visiting-medical-student-clerkships/international-visiting-student-program/"
+  ],
+  [
+    "uf-jacksonville-international",
+    "University of Florida Jacksonville — Non-LCME Visiting Student Electives",
+    "Florida",
+    "Jacksonville",
+    "Academic teaching hospital",
+    "conditional",
+    3,
+    50,
+    4480,
+    4530,
+    "unknown",
+    null,
+    null,
+    "Email ≥6 weeks before desired rotation; no May, June or July rotations. Scheduling after home students finalize (mid-May); exact 2027 international opening/closing not published. Tuition due ≥14 days before approved start.",
+    "Official international non-LCME email route, separate from domestic VSLO. IM specialty availability and whether RMU needs an executed affiliation must be confirmed directly before paying.",
+    "https://med.jax.ufl.edu/jacksonville-regional-medical-campus/application-process/procedures-nonlcmecoca-acc-inst/"
+  ]
+]);
+Object.assign(clinicalDetails,{
+  "uf-gainesville-international": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "duration": "2–4 weeks",
+    "contact": "UFCOM-International@ad.ufl.edu",
+    "fit": "Not an immediate match for RMU or IM. Affiliation mandatory; Gainesville excludes international non-LCME applicants from Internal Medicine.",
+    "links": [
+      [
+        "How to apply",
+        "https://osa.med.ufl.edu/students/visiting-medical-student-clerkships/international-visiting-student-program/how-to-apply/"
+      ],
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/reel/DcMFtfOPcht/"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "uf-jacksonville-international": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "duration": "Confirm specialty block",
+    "contact": "UFCOM-J-International@jax.ufl.edu / Dani.Brown@jax.ufl.edu",
+    "fit": "More relevant UF pathway for IM. Confirm RMU non-affiliated eligibility, final-year timing and actual IM slot. $4,530 program charges for 4 weeks.",
+    "links": [
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/reel/DcMFtfOPcht/"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  }
+});
+for(const id of ['uab','stanford','sinai','utsw-pediatrics','utsw-pathology']) if(clinicalDetails[id]) clinicalDetails[id].links=[...(clinicalDetails[id].links||[]),['Instagram discovery (unofficial)',"https://www.instagram.com/reel/DcMFtfOPcht/"]];

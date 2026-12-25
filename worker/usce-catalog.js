@@ -819,3 +819,394 @@ Object.assign(clinicalDetails, {
 clinicalDetails.ccf.details_verified_on='2026-12-25';
 clinicalDetails.ccf.fit += ' Independent international applicants may apply; affiliate students receive scheduling priority.';
 clinicalDetails.sinai.details_verified_on='2026-12-25';
+
+// Instagram discovery audit, 2026-12-25: official programs distinct from social claims.
+clinicalSeeds.push(...[
+  [
+    "ttuhsc-lubbock-im",
+    "Texas Tech Lubbock — Internal Medicine Observership",
+    "Texas",
+    "Lubbock",
+    "Academic teaching hospital",
+    "direct",
+    3,
+    0,
+    2000,
+    2000,
+    "unknown",
+    null,
+    null,
+    "Rolling first-come review; Apply Now available; exact seat/date not guaranteed. $2,000/4 weeks or $3,800/8 weeks; separate USClinX verification costs not confirmed.",
+    "Graduates of approved medical schools only; USClinX verified application (credentials, background and health), headshot and preferred dates. Shadowing only. General IM, nephrology, infectious disease, pulmonary/critical care.",
+    "https://www.ttuhsc.edu/medicine/internal/observership-lubbock"
+  ],
+  [
+    "ut-san-antonio-hospital-medicine",
+    "UT San Antonio — Hospital Medicine Clinical Observership",
+    "Texas",
+    "San Antonio",
+    "Academic teaching hospital",
+    "direct",
+    3,
+    50,
+    2450,
+    2500,
+    "unknown",
+    null,
+    null,
+    "Applications at least 60 days before requested start; application offered, exact capacity not published. $50 application + $450 processing + $500/week; badge and applicable registrar fees separate.",
+    "International medical students and graduates; Step 1 pass, Step 2 preferred, current B-1 visa required before applying (no visa invitation to obtain visa), passport, CV, dean letter/reference, immunizations, English. Shadowing only; no records or patient care.",
+    "https://lsom.uthscsa.edu/hospital-medicine/home/hospital-medicine-observerships/"
+  ],
+  [
+    "ibn-sina-externship",
+    "Ibn Sina Foundation — Community Clinic Externship / Observership",
+    "Texas",
+    "Houston",
+    "Community clinic",
+    "conditional",
+    2,
+    50,
+    600,
+    650,
+    "unknown",
+    null,
+    null,
+    "Apply Now offered; no scheduled cycle or guaranteed availability. Externship $600/4 weeks or $1,000/8 weeks + $50 application; observership $500/4 weeks or $800/8 weeks + $50 application.",
+    "Community provider-directed externship includes history, examination and scribing; scope is subject to program permission. Confirm RMU student versus graduate eligibility, visa, supervision, evaluation/LoR and exact slot before paying.",
+    "https://www.ibnsinafoundation.org/clinicalrotations"
+  ],
+  [
+    "iu-pathology-observer",
+    "Indiana University — Global Outreach Pathology Observership",
+    "Indiana",
+    "Indianapolis",
+    "Academic teaching hospital",
+    "direct",
+    1,
+    0,
+    0,
+    0,
+    "upcoming",
+    "2027-01-01",
+    "2027-03-01",
+    "Annual application Jan 1–Mar 1; decisions April. Confirm 2027–28 month choices when portal opens.",
+    "Medical graduates/physicians, Step 1 and Step 2, CV, transcripts, headshot; English, travel, insurance, visa and immunizations. No tuition; observers may request recommendation letters from supervising pathologists.",
+    "https://medicine.iu.edu/pathology/education/observership"
+  ],
+  [
+    "mcw-iopen",
+    "Medical College of Wisconsin — i-OPEN Neurosciences Observership",
+    "Wisconsin",
+    "Milwaukee",
+    "Academic teaching hospital",
+    "direct",
+    1,
+    0,
+    0,
+    0,
+    "unknown",
+    null,
+    null,
+    "Send complete application at least three months before desired start. No fixed deadline or current 2027 capacity published; verify contact and availability.",
+    "International medical students (dean's letter) and physicians; CV, letter of interest, requested track/month, immunizations, confidentiality and background forms. Graduates intending US residency/fellowship must supply ECFMG certificate. No patient care or volunteer research.",
+    "https://www.mcw.edu/-/media/MCW/Departments/Neurology/Application-Process.pdf?la=en"
+  ],
+  [
+    "ku-international-observer",
+    "University of Kansas Medical Center — International Observership (verification pending)",
+    "Kansas",
+    "Kansas City",
+    "Academic teaching hospital",
+    "conditional",
+    3,
+    null,
+    null,
+    null,
+    "unknown",
+    null,
+    null,
+    "Social and secondary sources report Jan 15–Mar 15 2027 for Jul–Dec 2027 placements; prior Oct 15–Dec 1 2026 closed. Official page could not be retrieved; do not assume dates or fees confirmed.",
+    "Reported graduate/resident/physician-only, no hands-on care. Reported $50 inquiry + $3,000/month; confirm via official office before paying.",
+    "https://www.kumc.edu/academic-and-student-affairs/departments/office-of-international-programs/inbound-programs/information-for-irsd-observers-and-visitors/international-observership-program.html"
+  ],
+  [
+    "miami-harrington-graduate",
+    "University of Miami — Harrington Elective Program for Medical Graduates",
+    "Florida",
+    "Miami",
+    "Academic teaching hospital",
+    "conditional",
+    3,
+    null,
+    null,
+    null,
+    "unknown",
+    null,
+    "2027-01-31",
+    "Applications due Jan 31 for June–November; July 31 for December–May; selection Mar 15 / Sep 15. Apply 9–12 months ahead as recommended. Exact opening and seats not published.",
+    "International medical graduates; broader global pathway exists, but confirm Pakistani eligibility with Harrington office. IM among participating departments. Administrative fee charged, amount not published. Confirm permitted clinical scope and visa; no implied hands-on care.",
+    "https://med.miami.edu/centers-and-institutes/international-medicine-institute/education-and-training/elective-program-for-medical-graduates"
+  ],
+  [
+    "augusta-anesthesia-observer",
+    "Augusta University — Postgraduate Anesthesia Observership",
+    "Georgia",
+    "Augusta",
+    "Academic teaching hospital",
+    "conditional",
+    1,
+    0,
+    500,
+    500,
+    "unknown",
+    null,
+    null,
+    "Official notice: placements February–May 2027; application cutoff not published. Decisions within one month; one observer at a time.",
+    "International graduates: Step 1 pass and Step 2 ≥240, no failures, English proof, CV, statement, two clinical letters, faculty sponsor, visa obtained independently. Current medical students are directed to inquire separately. Observation only.",
+    "https://www.augusta.edu/mcg/anes/observership.php"
+  ],
+  [
+    "yale-visiting-international",
+    "Yale School of Medicine — Visiting International Student Elective",
+    "Connecticut",
+    "New Haven",
+    "Academic teaching hospital",
+    "restricted",
+    3,
+    200,
+    4775,
+    4975,
+    "upcoming",
+    null,
+    null,
+    "VSLO catalog opens February for first semester, September for second semester; apply six months before, four months minimum. Exact 2027 date and fee not yet confirmed.",
+    "VSLO mandatory; good standing, all core clerkships completed before rotation; international final-year students or proof of completed cores; English test. No Yale observership/externship. $4,775 tuition for 2026–27 + $200 processing and AAMC fees.",
+    "https://medicine.yale.edu/md-program/visiting-students/international/"
+  ],
+  [
+    "weill-cornell-international",
+    "Weill Cornell Medicine — Visiting International Students",
+    "New York",
+    "New York",
+    "Academic teaching hospital",
+    "restricted",
+    3,
+    null,
+    3000,
+    null,
+    "unknown",
+    null,
+    null,
+    "2027 exact opening/closing not verified; VSLO international catalog only. Tuition $1,500/2 weeks or $3,000/4 weeks; additional costs not established.",
+    "Final-year international students; VSLO exclusively. Medicine specialties listed. Do not contact departments directly for placement or vacancy requests (disqualification). Pakistani participation historically does not prove present RMU eligibility.",
+    "https://international.weill.cornell.edu/visiting-international-students/apply-our-program"
+  ]
+]);
+Object.assign(clinicalDetails,{
+  "ttuhsc-lubbock-im": {
+    "types": [
+      "Observership"
+    ],
+    "audience": "graduate",
+    "contact": "imobservership@ttuhsc.edu",
+    "duration": "4 or 8 weeks",
+    "fit": "Strong IM subject match after graduation; not a student elective. No direct patient care; verify USClinX fee and available dates.",
+    "details_verified_on": "2026-12-25",
+    "links": [
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/DhV5uJDk_nu/"
+      ]
+    ]
+  },
+  "ut-san-antonio-hospital-medicine": {
+    "types": [
+      "Observership"
+    ],
+    "audience": "both",
+    "contact": "hospitalmedicine@uthscsa.edu",
+    "duration": "4–8 weeks",
+    "fit": "Strong IM observer option for RMU after Step 1, but must hold B-1 before application and cannot provide hands-on care. Approx $2,510 with one badge; visiting student registrar fee may be extra.",
+    "details_verified_on": "2026-12-25",
+    "links": [
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/Dg8LJJujg8i/"
+      ]
+    ]
+  },
+  "ibn-sina-externship": {
+    "types": [
+      "Externship",
+      "Observership"
+    ],
+    "audience": "both",
+    "contact": "info@ibnsinafoundation.org",
+    "duration": "4–8 weeks",
+    "fit": "Low-cost lead; clinic rather than residency teaching hospital. Official page quotes $650 total externship incl. application, correcting $600 social claim.",
+    "details_verified_on": "2026-12-25",
+    "links": [
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/Dg8LJJujg8i/"
+      ]
+    ]
+  },
+  "iu-pathology-observer": {
+    "types": [
+      "Observership"
+    ],
+    "audience": "graduate",
+    "contact": "almabroc@iu.edu / julconno@iu.edu",
+    "duration": "4 weeks",
+    "fit": "Free but pathology-focused and graduate-only; lower IM priority.",
+    "windows": [
+      [
+        "2027-01-01",
+        "2027-03-01",
+        "Annual application window"
+      ]
+    ],
+    "links": [
+      [
+        "FAQ",
+        "https://medicine.iu.edu/pathology/education/observership/faq"
+      ],
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/DhOPIvoj3MY/"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "mcw-iopen": {
+    "types": [
+      "Observership"
+    ],
+    "audience": "both",
+    "contact": "aschaffner@mcw.edu",
+    "duration": "Confirm selected track and duration",
+    "fit": "Free medical student lead, neuroscience rather than IM. Official PDF says free and evaluation-based certificate; current slots not verified.",
+    "links": [
+      [
+        "Application form",
+        "https://www.mcw.edu/-/media/MCW/Departments/Neurology/Appilcation-Form.pdf?la=en"
+      ],
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/DhOPIvoj3MY/"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "ku-international-observer": {
+    "types": [
+      "Observership"
+    ],
+    "audience": "graduate",
+    "contact": "iirpobserve@kumc.edu (reported; confirm with university)",
+    "duration": "Reported 4 weeks",
+    "fit": "Potential IM graduate option; independent primary-source access failed. Tentative dates only, not an officially verified opening.",
+    "details_verified_on": "Not verified — secondary lead",
+    "links": [
+      [
+        "Secondary listing",
+        "https://aspiremed.org/opportunities/1517"
+      ],
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/DhOPIvoj3MY/"
+      ]
+    ]
+  },
+  "miami-harrington-graduate": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "graduate",
+    "contact": "IMI-HarringtonTrainingPrograms@miami.edu",
+    "duration": "1–3 months",
+    "fit": "Graduate-specific academic IM option with published deadlines. Separate from Global Observership and medical student program.",
+    "windows": [
+      [
+        null,
+        "2027-01-31",
+        "June–November 2027 deadline"
+      ],
+      [
+        null,
+        "2027-07-31",
+        "December 2027–May 2028 deadline"
+      ]
+    ],
+    "details_verified_on": "2026-12-25",
+    "links": [
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/DhOPIvoj3MY/"
+      ]
+    ]
+  },
+  "augusta-anesthesia-observer": {
+    "types": [
+      "Observership"
+    ],
+    "audience": "graduate",
+    "contact": "mcganes@augusta.edu",
+    "duration": "30 days",
+    "fit": "Lower IM relevance; after graduation normally. February–May are placement months not application opening/closing dates.",
+    "details_verified_on": "2026-12-25",
+    "links": [
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/p/Dg8LJJujg8i/"
+      ]
+    ]
+  },
+  "yale-visiting-international": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "contact": "global.health@yale.edu",
+    "duration": "4 weeks per elective",
+    "fit": "Not eligible via RMU non-VSLO route unless home school joins. Fee may increase July 2027.",
+    "links": [
+      [
+        "FAQ",
+        "https://medicine.yale.edu/md-program/visiting-students/international/faqs/"
+      ],
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/reel/Db85jcaPR1Y/"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  },
+  "weill-cornell-international": {
+    "types": [
+      "Elective"
+    ],
+    "audience": "student",
+    "contact": "International Medical Student Education office via official portal",
+    "duration": "2 or 4 weeks",
+    "fit": "Restricted for non-VSLO RMU; no independent application path confirmed.",
+    "links": [
+      [
+        "Program and tuition",
+        "https://international.weill.cornell.edu/visiting-international-students"
+      ],
+      [
+        "Application requirements",
+        "https://international.weill.cornell.edu/visiting-international-students/apply-our-program/application-requirements"
+      ],
+      [
+        "Instagram discovery (unofficial)",
+        "https://www.instagram.com/reel/Db85jcaPR1Y/"
+      ]
+    ],
+    "details_verified_on": "2026-12-25"
+  }
+});
+for (const [id,urls] of Object.entries({"ccf":["https://www.instagram.com/p/DhV5uJDk_nu/","https://www.instagram.com/p/DhQiiHUk1Nd/","https://www.instagram.com/reel/Db85jcaPR1Y/"],"emory":["https://www.instagram.com/p/DhV5uJDk_nu/","https://www.instagram.com/reel/Db85jcaPR1Y/"],"pitt":["https://www.instagram.com/p/DhV5uJDk_nu/"],"marshall":["https://www.instagram.com/p/DhV5uJDk_nu/"],"hopkins-elective":["https://www.instagram.com/p/DhV5uJDk_nu/","https://www.instagram.com/p/DhTHHNTjvUf/"],"utsw-pediatrics":["https://www.instagram.com/p/DhV5uJDk_nu/"],"fiu":["https://www.instagram.com/p/DhQiiHUk1Nd/"],"uic":["https://www.instagram.com/p/DhQiiHUk1Nd/"],"uab":["https://www.instagram.com/p/DhQiiHUk1Nd/"],"colorado":["https://www.instagram.com/reel/Db85jcaPR1Y/"],"ucla-observer":["https://www.instagram.com/p/Dg8LJJujg8i/"]})) { if (clinicalDetails[id]) clinicalDetails[id].links=[...(clinicalDetails[id].links||[]),...urls.map(url=>['Instagram discovery (unofficial)',url])]; }
